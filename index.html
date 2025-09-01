@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="./bootstrap-5.3.5-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <title>Product Management System</title>
+</head>
+
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-box-open me-2"></i>
+                <span class="brand-text">Product Management</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#productForm">
+                            <i class="fas fa-plus-circle me-1"></i> Add Product
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#productsList">
+                            <i class="fas fa-list me-1"></i> Products List
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <!-- Header Section -->
+        <div class="row mb-5">
+            <div class="col-md-12 text-center">
+                <h1 class="display-4 mb-3 fw-bold text-primary">Product Management System</h1>
+                <p class="lead text-muted">Easily add, update, and manage your product inventory</p>
+                <div class="header-divider mx-auto"></div>
+            </div>
+        </div>
+
+        <!-- Add Product Form Section -->
+        <div class="row" id="productForm">
+            <div class="col-lg-10 col-xl-8 mx-auto">
+                <div class="card shadow border-0 rounded-3 mb-5">
+                    <div class="card-header bg-primary bg-gradient text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-plus-circle me-2"></i>Add New Product
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <!-- Product Name -->
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control rounded-3" id="productName" placeholder="Product Name">
+                            <label for="productName" class="text-secondary">
+                                <i class="fas fa-tag me-1"></i>Product Name
+                            </label>
+                        </div>
+                        
+                        <!-- Product Price & Category (2 columns) -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="number" class="form-control rounded-3" id="productPrice" placeholder="Product Price">
+                                    <label for="productPrice" class="text-secondary">
+                                        <i class="fas fa-dollar-sign me-1"></i>Product Price
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input list="productCategorylist" id="productCategory" type="text" class="form-control rounded-3" placeholder="Product Category">
+                                    <label for="productCategory" class="text-secondary">
+                                        <i class="fas fa-sitemap me-1"></i>Product Category
+                                    </label>
+                                    <datalist id="productCategorylist">
+                                        <option value="Electronics">
+                                        <option value="Fashion">
+                                        <option value="Home">
+                                        <option value="Beauty">
+                                        <option value="Sports">
+                                    </datalist>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Product Description -->
+                        <div class="form-floating mb-3">
+                            <textarea class="form-control rounded-3" id="productDescription" placeholder="Product Description" style="height: 100px"></textarea>
+                            <label for="productDescription" class="text-secondary">
+                                <i class="fas fa-align-left me-1"></i>Product Description
+                            </label>
+                        </div>
+                        
+                        <!-- Product Image -->
+                        <div class="mb-4">
+                            <label for="productImage" class="form-label text-secondary mb-2">
+                                <i class="fas fa-image me-1"></i>Product Image
+                            </label>
+                            <input type="file" class="form-control rounded-3" id="productImage" accept="image/*">
+                            <div id="imagePreview" class="mt-2 d-none">
+                                <div class="card border-0 bg-light">
+                                    <div class="card-body p-2 text-center">
+                                        <img id="previewImg" class="img-fluid rounded-3 mb-2" style="max-height: 150px">
+                                        <button id="removeImage" class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-times"></i> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button id="addBtn" class="btn btn-primary btn-custom px-4 py-2">
+                                <i class="fas fa-plus-circle me-1"></i> Add Product
+                            </button>
+                            <button id="updateBtn" class="btn btn-warning btn-custom px-4 py-2" style="display: none;">
+                                <i class="fas fa-edit me-1"></i> Update Product
+                            </button>
+                            <button id="resetBtn" class="btn btn-outline-secondary btn-custom px-4 py-2">
+                                <i class="fas fa-redo-alt me-1"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Products List Section -->
+        <div class="row mt-5" id="productsList">
+            <div class="col-md-12">
+                <div class="card shadow border-0 rounded-3">
+                    <div class="card-header bg-dark bg-gradient text-white p-3">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap">
+                            <h4 class="mb-0">
+                                <i class="fas fa-list me-2"></i>Products List
+                                <span id="productsCount" class="badge bg-primary ms-2">0</span>
+                            </h4>
+                            
+                            <!-- Advanced Search -->
+                            <div class="search-container mt-2 mt-md-0">
+                                <div class="search-wrapper">
+                                    <input type="text" id="productSearchInput" class="search-input" placeholder="Search products...">
+                                    <button id="searchButton" class="search-button">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                                <div class="search-filters mt-2 d-flex gap-2">
+                                    <select id="categoryFilter" class="form-select form-select-sm">
+                                        <option value="">All Categories</option>
+                                        <option value="Electronics">Electronics</option>
+                                        <option value="Fashion">Fashion</option>
+                                        <option value="Home">Home</option>
+                                        <option value="Beauty">Beauty</option>
+                                        <option value="Sports">Sports</option>
+                                    </select>
+                                    <select id="sortBy" class="form-select form-select-sm">
+                                        <option value="">Sort By</option>
+                                        <option value="nameAsc">Name (A-Z)</option>
+                                        <option value="nameDesc">Name (Z-A)</option>
+                                        <option value="priceAsc">Price (Low to High)</option>
+                                        <option value="priceDesc">Price (High to Low)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="ps-3">#</th>
+                                        <th>Name</th>
+                                        <th>Price</th>
+                                        <th>Category</th>
+                                        <th>Description</th>
+                                        <th>Image</th>
+                                        <th colspan="2" class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody">
+                                    <!-- Products will be loaded here -->
+                                    <tr id="emptyState">
+                                        <td colspan="8" class="text-center py-5">
+                                            <div class="empty-state">
+                                                <i class="fas fa-box-open fa-3x mb-3 text-muted"></i>
+                                                <h5 class="text-muted">No products yet</h5>
+                                                <p class="text-muted">Add your first product to get started</p>
+                                                <a href="#productForm" class="btn btn-sm btn-primary">
+                                                    <i class="fas fa-plus-circle me-1"></i> Add Product
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">
+                <small>&copy; 2025 Product Management System. All rights reserved.</small>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for actions -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="toastNotification" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i id="toastIcon" class="fas fa-info-circle me-2"></i>
+                <strong class="me-auto" id="toastTitle">Notification</strong>
+                <small>Just now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                Action completed successfully.
+            </div>
+        </div>
+    </div>
+    
+    <script src="./bootstrap-5.3.5-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./file.js"></script>
+</body>
+
+</html>
